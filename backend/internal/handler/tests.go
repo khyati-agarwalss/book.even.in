@@ -20,7 +20,8 @@ func ListTests(c *gin.Context) {
 		return
 	}
 	if tests == nil {
-		tests = []interface{}{}
+    c.JSON(http.StatusOK, gin.H{"tests": []any{}, "total": 0})
+    return
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"tests": tests,
@@ -45,7 +46,8 @@ func ListConcerns(c *gin.Context) {
 		return
 	}
 	if concerns == nil {
-		concerns = []interface{}{}
+    c.JSON(http.StatusOK, gin.H{"concerns": []any{}})
+    return
 	}
 	c.JSON(http.StatusOK, gin.H{"concerns": concerns})
 }
@@ -64,7 +66,8 @@ func GetUpsellSuggestions(c *gin.Context) {
 		return
 	}
 	if bundles == nil {
-		bundles = []interface{}{}
+    c.JSON(http.StatusOK, gin.H{"bundles": []any{}})
+    return
 	}
 	c.JSON(http.StatusOK, gin.H{"bundles": bundles})
 }

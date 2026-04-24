@@ -20,7 +20,8 @@ func ListDoctors(c *gin.Context) {
 		return
 	}
 	if doctors == nil {
-		doctors = []interface{}{}
+    c.JSON(http.StatusOK, gin.H{"doctors": []any{}, "total": 0})
+    return
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"doctors": doctors,
@@ -49,7 +50,8 @@ func GetDoctorSlots(c *gin.Context) {
 		return
 	}
 	if slots == nil {
-		slots = []interface{}{}
+    c.JSON(http.StatusOK, gin.H{"slots": []any{}, "total": 0})
+    return
 	}
 	c.JSON(http.StatusOK, gin.H{"slots": slots, "total": len(slots)})
 }
