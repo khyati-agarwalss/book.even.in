@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Navbar } from './components/ui/Navbar'
 import { Footer } from './components/ui/Footer'
-// import { CartSidebar } from './components/cart/CartSidebar'
-// import { UpsellToast } from './components/tests/UpsellToast'
+import { CartSidebar } from './components/cart/CartSidebar'
+import { UpsellToast } from './components/tests/UpsellToast'
 
 export const metadata: Metadata = {
   title: 'Even Healthcare — Book Tests, Consult Doctors',
@@ -19,8 +19,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main>{children}</main>
         <Footer />
-        {/* <CartSidebar />
-        <UpsellToast /> */}
+        <CartSidebar />
+        <UpsellToast />
       </body>
     </html>
   )
